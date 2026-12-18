@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="da">
+<head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kan I knække koden? | Hint-trappe</title>
+<style>
+:root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#17324d;background:#f3f8fa}*{box-sizing:border-box}body{margin:0;padding:28px 16px}.wrap{max-width:680px;margin:auto}.tag{display:inline-block;background:#d9efeb;color:#12635e;padding:7px 13px;border-radius:30px;font-size:.85rem;font-weight:700}h1{font-size:clamp(1.8rem,5vw,2.7rem);margin:18px 0 8px}p{line-height:1.55}.intro{color:#496276;margin-bottom:28px}.card{background:white;border:1px solid #dce8ec;border-radius:18px;padding:20px;margin:16px 0;box-shadow:0 4px 18px #16364d0b}.card h2{font-size:1.15rem;margin:0 0 13px}.card button{background:#147d83;color:white;border:0;border-radius:10px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer;min-height:44px}.card button:hover{background:#0e6268}.card button:focus-visible{outline:3px solid #ed9d39;outline-offset:3px}.card button:disabled{background:#aebdc2;cursor:not-allowed}.hint{margin-top:16px;padding:17px;background:#eaf5f2;border-left:4px solid #147d83;border-radius:8px;line-height:1.65}.hint[hidden]{display:none}.locked{color:#667b88;font-size:.92rem}.footer{margin-top:26px;font-size:.9rem;color:#526477}.reset{background:none;border:1px solid #8aa7ae;border-radius:9px;padding:9px 14px;color:#17324d;cursor:pointer;font:inherit}
+</style>
+</head>
+<body>
+<main class="wrap">
+<span class="tag">MATEMATIK · HINT-TRAPPE</span>
+<h1>🔍 Kan I knække koden?</h1>
+<p class="intro">Sidder I fast i undersøgelsen af de tre trekanter? Åbn ét hint ad gangen. Prøv selv igen, før I åbner det næste!</p>
+<section class="card"><h2>💡 Hint 1 · Et lille skub</h2><button type="button" id="b1" aria-expanded="false" aria-controls="h1">Vis hint 1</button><div class="hint" id="h1" hidden>Prøv at gange hver sidelængde med sig selv. Hvilke tal får I?</div></section>
+<section class="card"><h2>💡 Hint 2 · I er på sporet!</h2><p class="locked" id="l2">Åbn hint 1 først.</p><button type="button" id="b2" disabled aria-expanded="false" aria-controls="h2">Vis hint 2</button><div class="hint" id="h2" hidden>Kig på trekanten med siderne <strong>3, 4 og 5</strong>. Undersøg tallene <strong>9, 16 og 25</strong>. Kan I finde en sammenhæng?</div></section>
+<section class="card"><h2>💡 Hint 3 · Næsten i mål!</h2><p class="locked" id="l3">Åbn hint 2 først.</p><button type="button" id="b3" disabled aria-expanded="false" aria-controls="h3">Vis hint 3</button><div class="hint" id="h3" hidden>Gang hver af de to korteste sidelængder med sig selv, og læg de to resultater sammen.<br><br>Sammenlign nu med det tal, I får, når I ganger den længste sidelængde med sig selv.<br><br>Hvad opdager I?</div></section>
+<p class="footer">Når I har fundet en regel, så prøv at forklare den med jeres egne ord.</p>
+<button class="reset" type="button" id="reset">Start forfra</button>
+</main>
+<script>
+const buttons=[1,2,3].map(n=>document.getElementById('b'+n));
+buttons.forEach((button,i)=>button.addEventListener('click',()=>{const panel=document.getElementById('h'+(i+1));const opening=panel.hidden;panel.hidden=!opening;button.textContent=opening?'Skjul hint '+(i+1):'Vis hint '+(i+1);button.setAttribute('aria-expanded',String(opening));if(opening&&i<2){buttons[i+1].disabled=false;document.getElementById('l'+(i+2)).hidden=true;}}));
+document.getElementById('reset').addEventListener('click',()=>{buttons.forEach((b,i)=>{b.disabled=i>0;b.textContent='Vis hint '+(i+1);b.setAttribute('aria-expanded','false');document.getElementById('h'+(i+1)).hidden=true;if(i>0)document.getElementById('l'+(i+1)).hidden=false;});window.scrollTo({top:0,behavior:'smooth'});});
+</script>
+</body>
+</html>
